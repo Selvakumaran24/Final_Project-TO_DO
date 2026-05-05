@@ -6,6 +6,12 @@ const filterButtons = document.querySelectorAll(".filters button");
 let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 let currentFilter = "all";
 
+// Logout button function
+function logout() {
+  localStorage.removeItem("isLoggedIn");
+  window.location.href = "login.html";
+}
+
 // Save to localStorage
 function saveTasks() {
   localStorage.setItem("tasks", JSON.stringify(tasks));
